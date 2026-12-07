@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$FYGMO2 – Fygmo II | O Porco Que Conta os Pratos</title>
+    <meta name="description" content="Fygmo II ($FYGMO2): o porco que conta os pratos na Quinta do Moscatel, na World Chain. · The pig who counts the plates on the Moscatel Farm, on World Chain.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$FYGMO2 – Fygmo II">
+  <meta property="og:description" content="Fygmo II ($FYGMO2): o porco que conta os pratos na Quinta do Moscatel, na World Chain. · The pig who counts the plates on the Moscatel Farm, on World Chain.">
+  <meta property="og:url" content="https://quinta-yoshicat.github.io/fygmo2-world-site/">
+  <meta property="og:image" content="https://quinta-yoshicat.github.io/fygmo2-world-site/hero.jpg">
+  <meta name="twitter:image" content="https://quinta-yoshicat.github.io/fygmo2-world-site/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Rye&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============ VARIÁVEIS & BASE ============ */
+    :root {
+      --bg: #1a110a;
+      --bg-alt: #2a1a0f;
+      --text: #f4e4c1;
+      --red: #8b0000;
+      --gold: #d4af37;
+      --wood: #5a3a1f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: 'Rye', serif; font-weight: 400; color: var(--gold); line-height: 1.15; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 3.5rem 0; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.7rem, 6vw, 2.8rem);
+      margin-bottom: 2rem;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    /* ============ HEADER ============ */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(26, 17, 10, .95);
+      border-bottom: 3px solid var(--gold);
+      backdrop-filter: blur(6px);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem 0; flex-wrap: wrap; }
+    .nav img { height: 56px; width: auto; border-radius: 6px; }
+    .nav ul { display: flex; gap: 1.1rem; list-style: none; }
+    .nav a { font-weight: 700; text-transform: uppercase; font-size: .85rem; letter-spacing: 1px; transition: color .2s; }
+    .nav a:hover { color: var(--gold); }
+
+    .lang-btn { background: transparent; color: var(--gold); border: 2px solid var(--gold); border-radius: 6px; padding: .3rem .7rem; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
+    .lang-btn:hover { background: var(--gold); color: #1a110a; }
+    .about { background: var(--bg-alt); border-top: 3px solid var(--wood); }
+    .about-grid { display: grid; gap: 2rem; align-items: center; }
+    .about-img img { margin: 0 auto; border: 6px solid var(--wood); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.6); max-height: 520px; width: auto; max-width: 100%; }
+    @media (min-width: 900px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 3rem; } .about .section-title, .about .about-text { text-align: left; } .about .about-links { justify-content: flex-start; } }
+    .about .about-text { max-width: 800px; margin: 0 auto 1.5rem; text-align: center; }
+    .about .about-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .about .about-links a { padding: .6rem 1.2rem; border: 2px solid var(--gold); border-radius: 6px; font-weight: 700; transition: background .2s, color .2s; }
+    .about .about-links a:hover { background: var(--gold); color: #1a110a; }
+
+    /* ============ BOTÕES ============ */
+    .btn {
+      display: inline-block;
+      background: var(--red);
+      color: var(--text);
+      font-family: 'Rye', serif;
+      font-size: 1.2rem;
+      padding: .9rem 2rem;
+      border: 3px solid var(--gold);
+      border-radius: 8px;
+      box-shadow: 0 5px 0 #4a0000, 0 8px 18px rgba(0,0,0,.5);
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s, background .2s, color .2s;
+    }
+    .btn:hover { background: var(--gold); color: #1a110a; transform: translateY(-3px); box-shadow: 0 8px 0 #7a5f10, 0 12px 22px rgba(0,0,0,.6); }
+    .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #4a0000; }
+
+    .btn-alt { background: transparent; color: var(--gold); font-size: 1rem; margin-left: .5rem; box-shadow: none; }
+    @media (max-width: 480px) { .btn-alt { margin: .8rem 0 0; } }
+
+    .book-btn { display: block; width: 100%; max-width: 480px; margin: 1.5rem auto 0; text-align: center; font-size: 1.05rem; }
+
+    /* ============ HERO ============ */
+    .hero {
+      background: radial-gradient(circle at 70% 30%, #3a2413 0%, var(--bg) 65%);
+    }
+    .hero .container { display: grid; gap: 2rem; align-items: center; }
+    .hero h1 { font-size: clamp(2.6rem, 12vw, 5rem); text-shadow: 3px 3px 0 #000; }
+    .hero .sub { font-family: 'Rye', serif; color: var(--text); font-size: clamp(1rem, 4vw, 1.4rem); margin: .6rem 0 1rem; }
+    .hero p { margin-bottom: 1.5rem; max-width: 520px; }
+    .hero-img img {
+      margin: 0 auto; width: 100%; max-width: 480px;
+      border: 4px solid var(--wood); border-radius: 14px;
+      box-shadow: 0 0 40px rgba(212,175,55,.25);
+    }
+
+    /* Caixa do contrato */
+    .contract {
+      margin-top: 1.5rem;
+      display: inline-flex; align-items: center; gap: .75rem; flex-wrap: wrap;
+      background: #0e0905;
+      border: 2px dashed var(--gold);
+      border-radius: 8px;
+      padding: .6rem .9rem;
+    }
+    .contract .label { font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; opacity: .7; }
+    .contract code { font-family: monospace; font-size: 1.05rem; color: var(--gold); }
+    .copy-btn {
+      background: var(--gold); color: #1a110a; border: none; border-radius: 5px;
+      font-family: 'Lato', sans-serif; font-weight: 700; padding: .4rem .9rem; cursor: pointer;
+      transition: background .2s, transform .1s;
+    }
+    .copy-btn:hover { background: #f0cd55; }
+    .copy-btn:active { transform: scale(.95); }
+
+    /* ============ GRÁFICO ============ */
+    .chart-frame { margin-bottom: 1.5rem;
+      border: 8px solid var(--wood);
+      outline: 3px solid var(--gold);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 10px 30px rgba(0,0,0,.6);
+    }
+    .chart-frame iframe { display: block; width: 100%; height: 380px; border: 0; }
+    .chart-note { text-align: center; margin-top: 1rem; font-size: .9rem; opacity: .85; }
+    .chart-note a { color: var(--gold); text-decoration: underline; }
+
+    /* Cartão de links (substitui o iframe) */
+    .info-card { background: linear-gradient(160deg,#3b2412,#24150b); border: 4px solid var(--wood); outline: 2px solid var(--gold); border-radius: 12px; padding: 1.5rem; text-align: center; }
+    .info-label { text-transform: uppercase; letter-spacing: 1px; font-size: .8rem; opacity: .8; margin-bottom: .6rem; }
+    .contract.full { justify-content: center; max-width: 100%; margin-top: 0; }
+    .contract.full code { word-break: break-all; font-size: .9rem; }
+    .warn { margin-top: .9rem; font-size: .85rem; color: #f0cd55; opacity: .9; }
+    .links { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem; margin-top: 1.5rem; }
+    .links a { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: 1rem .5rem; border: 2px solid var(--wood); border-radius: 10px; background: #1a110a; font-weight: 700; transition: transform .2s, border-color .2s; }
+    .links a:hover { transform: translateY(-4px); border-color: var(--gold); color: var(--gold); }
+    .links a span { font-size: 1.8rem; }
+    .links small { font-weight: 400; opacity: .7; }
+    @media (min-width: 900px) { .links { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
+
+    /* ============ COMO COMPRAR ============ */
+    .how { background: var(--bg-alt); border-top: 3px solid var(--wood); border-bottom: 3px solid var(--wood); }
+    .cards { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+    .card {
+      background: linear-gradient(160deg, #3b2412, #24150b);
+      border: 2px solid var(--wood);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      position: relative;
+      transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .card .num {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--red); color: var(--text); border: 2px solid var(--gold);
+      width: 30px; height: 30px; border-radius: 50%; line-height: 26px; font-weight: 700;
+    }
+    .card .icon { font-size: 2.6rem; margin-bottom: .5rem; }
+    .card h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+
+    /* ============ LENDA ============ */
+    .lore .container { display: grid; gap: 2rem; align-items: center; }
+    .lore-img img { border: 6px solid var(--wood); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.6); margin: 0 auto; }
+    .lore h2 { font-size: clamp(1.7rem, 6vw, 2.6rem); margin-bottom: 1rem; }
+    .lore p { margin-bottom: 1rem; }
+    .lore strong { color: var(--gold); }
+
+    /* ============ FOOTER ============ */
+    footer { background: #0e0905; border-top: 3px solid var(--gold); padding: 2.5rem 0 1.5rem; text-align: center; }
+    .socials { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .socials a {
+      padding: .5rem 1.2rem; border: 2px solid var(--gold); border-radius: 6px;
+      font-weight: 700; transition: background .2s, color .2s;
+    }
+    .socials a:hover { background: var(--gold); color: #1a110a; }
+    .disclaimer { max-width: 700px; margin: 0 auto 1rem; font-size: .85rem; opacity: .75; border-top: 1px solid var(--wood); padding-top: 1rem; }
+    .copy { font-size: .75rem; opacity: .5; }
+
+    /* ============ DESKTOP (mobile first → cresce) ============ */
+    @media (min-width: 600px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      section { padding: 5rem 0; }
+      .hero .container, .lore .container { grid-template-columns: 1fr 1fr; gap: 3rem; }
+      .cards { grid-template-columns: repeat(4, 1fr); }
+      .chart-frame iframe { height: 520px; }
+    }
+    @media (min-width: 900px) { .about .about-body .section-title, .about .about-body .about-text { text-align: left; margin-left: 0; } .about .about-body .about-links { justify-content: flex-start; } }
+    .about .about-text p { margin-bottom: .8rem; }
+    @media (max-width: 480px) {
+      .nav { justify-content: center; }
+      .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <div class="container nav">
+      <a href="#topo"><img src="logo.png" alt="Logotipo Fygmo II"></a>
+      <nav>
+        <ul>
+          <li><a href="#sobre" data-i18n="nav_about">Sobre</a></li>
+          <li><a href="#como-comprar" data-i18n="nav_how">Como Comprar</a></li>
+          <li><a href="#grafico" data-i18n="nav_chart">Gráfico</a></li>
+        </ul>
+      </nav>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Language / Idioma">EN</button>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="sobre">
+      <div class="container">
+        <div class="hero-text">
+          <h1>FYGMO II</h1>
+          <p class="sub" data-i18n="subtitle">O Porco Que Conta os Pratos</p>
+          <p data-i18n="blurb">Avança de gatas por baixo da toalha com a convicção de quem acha que ninguém olha para o chão. O Fygmo II já está a contar os pratos da Quinta do Moscatel. Apanha o $FYGMO2 antes que ele chegue à mesa.</p>
+          <a class="btn" href="https://app.uniswap.org/explore/pools/worldchain/0x4692614620E2BBd367dE4f61C62aEd5Ba61BC580?utm_source=share-pool&utm_medium=mobile" target="_blank" rel="noopener noreferrer" data-i18n="buy">COMPRAR $FYGMO2</a>
+          <a class="btn btn-alt" href="https://worldcoin.org/mini-app?app_id=app_0d4b759921490adc1f2bd569fda9b53a&app_mode=mini-app" target="_blank" rel="noopener noreferrer" data-i18n="miniapp">🌍 ABRIR MINI-APP</a>
+
+          <!-- Caixa do contrato -->
+          <div>
+            <div class="contract">
+              <span class="label" data-i18n="contract">Contrato</span>
+              <code title="0x83D09883b207f0711427392801F1907ED5DB103A">0x83D...103A</code>
+              <button class="copy-btn" id="copyBtn" type="button" data-i18n="copy">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-img">
+          <img src="hero.jpg" alt="Fygmo II">
+          <a class="btn book-btn" href="https://quinta-yoshicat.github.io/livro-da-quinta/" target="_blank" rel="noopener noreferrer" data-i18n="book">📖 O LIVRO DA QUINTA</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GRÁFICO ============ -->
+    <section id="grafico">
+      <div class="container">
+        <h2 class="section-title" data-i18n="chart_title">O Fygmo II Anda à Solta</h2>
+        <div class="chart-frame">
+          <iframe src="https://un.defined.fi/worldchain/0xf9d176c508315e4edfb339f85042273285287237?quoteToken=token1&cache=1f8ed" title="Gráfico $FYGMO2" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="info-card">
+          <p class="info-label" data-i18n="card_label">Contrato do token ($FYGMO2 · World Chain)</p>
+          <div class="contract full">
+            <code>0x83D09883b207f0711427392801F1907ED5DB103A</code>
+            <button class="copy-btn" type="button" data-i18n="copy">Copiar</button>
+          </div>
+          <p class="warn" data-i18n="warn">⚠️ Confirma sempre o contrato antes de comprar. Copia-o só daqui ou dos links oficiais.</p>
+
+          <div class="links">
+            <a href="https://un.defined.fi/worldchain/0xf9d176c508315e4edfb339f85042273285287237?quoteToken=token1&cache=1f8ed" target="_blank" rel="noopener noreferrer">
+              <span>📈</span> <b data-i18n="l_chart">Gráfico</b><small>Defined.fi</small></a>
+            <a href="https://worldscan.org/token/0x83D09883b207f0711427392801F1907ED5DB103A" target="_blank" rel="noopener noreferrer">
+              <span>🔎</span> <b data-i18n="l_explorer">Explorador</b><small>Worldscan</small></a>
+            <a href="https://worldchain-mainnet.explorer.alchemy.com/token/0x83D09883b207f0711427392801F1907ED5DB103A?tab=holders" target="_blank" rel="noopener noreferrer">
+              <span>👥</span> <b data-i18n="l_holders">Holders</b><small>Explorer Alchemy</small></a>
+            
+            <a href="https://app.uniswap.org/explore/pools/worldchain/0x4692614620E2BBd367dE4f61C62aEd5Ba61BC580?utm_source=share-pool&utm_medium=mobile" target="_blank" rel="noopener noreferrer">
+              <span>🦄</span> <b data-i18n="l_uni">Pool</b><small>Uniswap</small></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO COMPRAR ============ -->
+    <section class="how" id="como-comprar">
+      <div class="container">
+        <h2 class="section-title" data-i18n="how_title">Como Apanhar o Fygmo II</h2>
+        <div class="cards">
+          <article class="card"><span class="num">1</span>
+            <div class="icon">🦊</div>
+            <h3 data-i18n="s1_t">Prepara a Carteira</h3>
+            <p data-i18n="s1_p">Instala a MetaMask ou Rabby.</p>
+          </article>
+          <article class="card"><span class="num">2</span>
+            <div class="icon">⛽</div>
+            <h3 data-i18n="s2_t">Adiciona a Rede</h3>
+            <p data-i18n="s2_p">Muda para a rede World Chain.</p>
+          </article>
+          <article class="card"><span class="num">3</span>
+            <div class="icon">🔄</div>
+            <h3 data-i18n="s3_t">Carrega o Ouro</h3>
+            <p data-i18n="s3_p">Adquire ETH na World Chain.</p>
+          </article>
+          <article class="card"><span class="num">4</span>
+            <div class="icon">🛡️</div>
+            <h3 data-i18n="s4_t">Faz a Troca</h3>
+            <p data-i18n="s4_p">Usa o link da Uniswap e troca por $FYGMO2.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ A LENDA ============ -->
+    <section class="lore" id="lenda">
+      <div class="container">
+        <div class="lore-img">
+          <img src="lore.jpg" alt="Fygmo II – A Lenda">
+        </div>
+        <div>
+          <h2 data-i18n="lore_title">A Lenda</h2>
+          <div data-i18n="lore"><p>Se o <strong>Fygmo</strong> é o porco do nariz sempre à frente, o <strong>Fygmo II</strong> é o das mãos sempre ocupadas. Chega à Quinta do Moscatel quando a mesa está posta (queijo de Azeitão, mel novo, o primeiro pão do dia) e avança de gatas por baixo da toalha com a convicção de quem acha que ninguém olha para o chão.</p><p>Já trocou os barris, já farejou a Reserva e já contou os pratos de cada mesa da Estrada. Mas o <strong>Yoshi_Cat</strong> não se deixa enganar e o Chizo ladra “Wuf.” à primeira pegada. “Ha! Tentámos, YoshiCat. O cesto fica para a próxima!”</p><p>Agora o Fygmo II anda à solta pela World Chain. Apanha o <strong>$FYGMO2</strong> e conta os pratos com ele.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE (opcional) ============ -->
+    <section class="about" id="vinho">
+      <div class="container about-grid">
+        <div class="about-body">
+          <h2 class="section-title" data-i18n="about_title">Sobre o Fygmo II</h2>
+          <div class="about-text" data-i18n="about_text"><p>O Fygmo II é, com o Fygmo, um dos porcos ladrões e cómicos da Quinta do Moscatel, o jogo do YoshiCat para o Telegram, onde o gato devolve a vida à quinta de Setúbal com a ajuda do cão Chizo.</p><p>Quer conhecer a história toda? Abre o Livro da Quinta.</p></div>
+          <div class="about-links">
+            <a href="https://quinta-yoshicat.github.io/livro-da-quinta/" target="_blank" rel="noopener noreferrer" data-i18n="about_l0">📖 O Livro da Quinta</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <div class="socials">
+        <a href="https://x.com/fygmocripto" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+        <a href="https://t.me/YoshiCatQuintaCanal" target="_blank" rel="noopener noreferrer">Telegram (Canal)</a>
+        <a href="https://t.me/Yoshi_Cat_Quinta" target="_blank" rel="noopener noreferrer">Telegram (Perfil)</a>
+        <a href="https://discord.gg/EUCR9fTBNT" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+      <p class="disclaimer" data-i18n="disclaimer"><strong>Aviso:</strong> Este token é apenas para fins de entretenimento. Não é aconselhamento financeiro. Faz a tua própria pesquisa (DYOR).</p>
+      <p class="copy">© 2026 Fygmo II – <span data-i18n="footer_note">O Porco Que Conta os Pratos</span></p>
+    </div>
+  </footer>
+
+  <script>
+    // ============ IDIOMAS (PT / EN) ============
+    const I18N = {"pt": {"nav_about": "Sobre", "nav_how": "Como Comprar", "nav_chart": "Gráfico", "buy": "COMPRAR $FYGMO2", "miniapp": "🌍 ABRIR MINI-APP", "book": "📖 O LIVRO DA QUINTA", "contract": "Contrato", "copy": "Copiar", "copied": "Copiado!", "card_label": "Contrato do token ($FYGMO2 · World Chain)", "warn": "⚠️ Confirma sempre o contrato antes de comprar. Copia-o só daqui ou dos links oficiais.", "l_chart": "Gráfico", "l_explorer": "Explorador", "l_holders": "Holders", "l_token": "Token", "l_pool": "Pool", "s1_t": "Prepara a Carteira", "s1_p": "Instala a MetaMask ou Rabby.", "s2_t": "Adiciona a Rede", "s2_p": "Muda para a rede World Chain.", "s3_t": "Carrega o Ouro", "s3_p": "Adquire ETH na World Chain.", "s4_t": "Faz a Troca", "s4_p": "Usa o link da Uniswap e troca por $FYGMO2.", "lore_title": "A Lenda", "disclaimer": "<strong>Aviso:<\/strong> Este token é apenas para fins de entretenimento. Não é aconselhamento financeiro. Faz a tua própria pesquisa (DYOR).", "subtitle": "O Porco Que Conta os Pratos", "blurb": "Avança de gatas por baixo da toalha com a convicção de quem acha que ninguém olha para o chão. O Fygmo II já está a contar os pratos da Quinta do Moscatel. Apanha o $FYGMO2 antes que ele chegue à mesa.", "chart_title": "O Fygmo II Anda à Solta", "how_title": "Como Apanhar o Fygmo II", "lore": "<p>Se o <strong>Fygmo<\/strong> é o porco do nariz sempre à frente, o <strong>Fygmo II<\/strong> é o das mãos sempre ocupadas. Chega à Quinta do Moscatel quando a mesa está posta (queijo de Azeitão, mel novo, o primeiro pão do dia) e avança de gatas por baixo da toalha com a convicção de quem acha que ninguém olha para o chão.<\/p><p>Já trocou os barris, já farejou a Reserva e já contou os pratos de cada mesa da Estrada. Mas o <strong>Yoshi_Cat<\/strong> não se deixa enganar e o Chizo ladra “Wuf.” à primeira pegada. “Ha! Tentámos, YoshiCat. O cesto fica para a próxima!”<\/p><p>Agora o Fygmo II anda à solta pela World Chain. Apanha o <strong>$FYGMO2<\/strong> e conta os pratos com ele.<\/p>", "footer_note": "O Porco Que Conta os Pratos", "l_uni": "Pool", "about_title": "Sobre o Fygmo II", "about_text": "<p>O Fygmo II é, com o Fygmo, um dos porcos ladrões e cómicos da Quinta do Moscatel, o jogo do YoshiCat para o Telegram, onde o gato devolve a vida à quinta de Setúbal com a ajuda do cão Chizo.<\/p><p>Quer conhecer a história toda? Abre o Livro da Quinta.<\/p>", "about_l0": "📖 O Livro da Quinta"}, "en": {"nav_about": "About", "nav_how": "How to Buy", "nav_chart": "Chart", "buy": "BUY $FYGMO2", "miniapp": "🌍 OPEN MINI-APP", "book": "📖 THE FARM BOOK", "contract": "Contract", "copy": "Copy", "copied": "Copied!", "card_label": "Token contract ($FYGMO2 · World Chain)", "warn": "⚠️ Always check the contract before buying. Copy it only from here or from the official links.", "l_chart": "Chart", "l_explorer": "Explorer", "l_holders": "Holders", "l_token": "Token", "l_pool": "Pool", "s1_t": "Set Up Your Wallet", "s1_p": "Install MetaMask or Rabby.", "s2_t": "Add the Network", "s2_p": "Switch to the World Chain network.", "s3_t": "Load Up on Gold", "s3_p": "Get ETH on World Chain.", "s4_t": "Make the Swap", "s4_p": "Use the Uniswap link and swap for $FYGMO2.", "lore_title": "The Legend", "disclaimer": "<strong>Disclaimer:<\/strong> This token is for entertainment purposes only. It is not financial advice. Do your own research (DYOR).", "subtitle": "The Pig Who Counts the Plates", "blurb": "He crawls under the tablecloth with the conviction of someone who thinks nobody looks at the floor. Fygmo II is already counting the plates on the Moscatel Farm. Grab $FYGMO2 before he reaches the table.", "chart_title": "Fygmo II Is on the Loose", "how_title": "How to Catch Fygmo II", "lore": "<p>If <strong>Fygmo<\/strong> is the pig with his nose always first, <strong>Fygmo II<\/strong> is the one with the busy hands. He turns up on the Moscatel Farm when the table is set (Azeitão cheese, new honey, the first bread of the day) and crawls under the tablecloth with the conviction of someone who thinks nobody looks at the floor.<\/p><p>He has swapped the barrels, sniffed out the Reserve and counted the plates at every table along the Road. But <strong>Yoshi_Cat<\/strong> is not fooled and Chizo barks “Woof.” at the first footprint. “Ha! We tried, YoshiCat. The basket is for next time!”<\/p><p>Now Fygmo II is on the loose on World Chain. Grab <strong>$FYGMO2<\/strong> and count the plates with him.<\/p>", "footer_note": "The Pig Who Counts the Plates", "l_uni": "Pool", "about_title": "About Fygmo II", "about_text": "<p>Fygmo II is, together with Fygmo, one of the comic thieving pigs of the Moscatel Farm, YoshiCat's game for Telegram, where the cat brings the Setúbal farm back to life with the help of Chizo the dog.<\/p><p>Want the whole story? Open the Farm Book.<\/p>", "about_l0": "📖 The Farm Book"}};
+    let lang = 'pt';
+    lang = (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';  // idioma do browser
+    try { const saved = localStorage.getItem('lang'); if (saved === 'pt' || saved === 'en') lang = saved; } catch (e) {}
+    const langBtn = document.getElementById('langBtn');
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const v = I18N[lang][el.dataset.i18n];
+        if (v !== undefined) el.innerHTML = v;
+      });
+      langBtn.textContent = lang === 'pt' ? 'EN' : 'PT';
+    }
+    langBtn.addEventListener('click', () => {
+      lang = lang === 'pt' ? 'en' : 'pt';
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      applyLang();
+    });
+    applyLang();
+
+    // ============ COPIAR CONTRATO ============
+    const CONTRACT = '0x83D09883b207f0711427392801F1907ED5DB103A';
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(CONTRACT);
+        } catch (err) {
+          // Fallback para contextos sem clipboard API
+          const ta = document.createElement('textarea');
+          ta.value = CONTRACT;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        btn.textContent = I18N[lang].copied;
+        setTimeout(() => (btn.textContent = I18N[lang].copy), 2000);
+      });
+    });
+  </script>
+</body>
+</html>

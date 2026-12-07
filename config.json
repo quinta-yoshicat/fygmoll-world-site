@@ -1,0 +1,93 @@
+{
+  "name": "Fygmo II",
+  "ticker": "$FYGMO2",
+  "subtitle": {
+    "pt": "O Porco Que Conta os Pratos",
+    "en": "The Pig Who Counts the Plates"
+  },
+  "og_desc": "Fygmo II ($FYGMO2): o porco que conta os pratos na Quinta do Moscatel, na World Chain. · The pig who counts the plates on the Moscatel Farm, on World Chain.",
+  "blurb": {
+    "pt": "Avança de gatas por baixo da toalha com a convicção de quem acha que ninguém olha para o chão. O Fygmo II já está a contar os pratos da Quinta do Moscatel. Apanha o $FYGMO2 antes que ele chegue à mesa.",
+    "en": "He crawls under the tablecloth with the conviction of someone who thinks nobody looks at the floor. Fygmo II is already counting the plates on the Moscatel Farm. Grab $FYGMO2 before he reaches the table."
+  },
+  "contract": "0x83D09883b207f0711427392801F1907ED5DB103A",
+  "buy_url": "https://app.uniswap.org/explore/pools/worldchain/0x4692614620E2BBd367dE4f61C62aEd5Ba61BC580?utm_source=share-pool&utm_medium=mobile",
+  "uniswap_url": "https://app.uniswap.org/explore/pools/worldchain/0x4692614620E2BBd367dE4f61C62aEd5Ba61BC580?utm_source=share-pool&utm_medium=mobile",
+  "uniswap_label": "pool",
+  "chart_url": "https://un.defined.fi/worldchain/0xf9d176c508315e4edfb339f85042273285287237?quoteToken=token1&cache=1f8ed",
+  "chart_title": {
+    "pt": "O Fygmo II Anda à Solta",
+    "en": "Fygmo II Is on the Loose"
+  },
+  "how_title": {
+    "pt": "Como Apanhar o Fygmo II",
+    "en": "How to Catch Fygmo II"
+  },
+  "miniapp_url": "https://worldcoin.org/mini-app?app_id=app_0d4b759921490adc1f2bd569fda9b53a&app_mode=mini-app",
+  "book_url": "https://quinta-yoshicat.github.io/livro-da-quinta/",
+  "images": {
+    "logo": "logo.png",
+    "hero": "hero.jpg",
+    "lore": "lore.jpg"
+  },
+  "lore": {
+    "pt": [
+      "Se o <strong>Fygmo</strong> é o porco do nariz sempre à frente, o <strong>Fygmo II</strong> é o das mãos sempre ocupadas. Chega à Quinta do Moscatel quando a mesa está posta (queijo de Azeitão, mel novo, o primeiro pão do dia) e avança de gatas por baixo da toalha com a convicção de quem acha que ninguém olha para o chão.",
+      "Já trocou os barris, já farejou a Reserva e já contou os pratos de cada mesa da Estrada. Mas o <strong>Yoshi_Cat</strong> não se deixa enganar e o Chizo ladra “Wuf.” à primeira pegada. “Ha! Tentámos, YoshiCat. O cesto fica para a próxima!”",
+      "Agora o Fygmo II anda à solta pela World Chain. Apanha o <strong>$FYGMO2</strong> e conta os pratos com ele."
+    ],
+    "en": [
+      "If <strong>Fygmo</strong> is the pig with his nose always first, <strong>Fygmo II</strong> is the one with the busy hands. He turns up on the Moscatel Farm when the table is set (Azeitão cheese, new honey, the first bread of the day) and crawls under the tablecloth with the conviction of someone who thinks nobody looks at the floor.",
+      "He has swapped the barrels, sniffed out the Reserve and counted the plates at every table along the Road. But <strong>Yoshi_Cat</strong> is not fooled and Chizo barks “Woof.” at the first footprint. “Ha! We tried, YoshiCat. The basket is for next time!”",
+      "Now Fygmo II is on the loose on World Chain. Grab <strong>$FYGMO2</strong> and count the plates with him."
+    ]
+  },
+  "footer_note": {
+    "pt": "O Porco Que Conta os Pratos",
+    "en": "The Pig Who Counts the Plates"
+  },
+  "socials": [
+    [
+      "X / Twitter",
+      "https://x.com/fygmocripto"
+    ],
+    [
+      "Telegram (Canal)",
+      "https://t.me/YoshiCatQuintaCanal"
+    ],
+    [
+      "Telegram (Perfil)",
+      "https://t.me/Yoshi_Cat_Quinta"
+    ],
+    [
+      "Discord",
+      "https://discord.gg/EUCR9fTBNT"
+    ]
+  ],
+  "about": {
+    "title": {
+      "pt": "Sobre o Fygmo II",
+      "en": "About Fygmo II"
+    },
+    "text": {
+      "pt": [
+        "O Fygmo II é, com o Fygmo, um dos porcos ladrões e cómicos da Quinta do Moscatel, o jogo do YoshiCat para o Telegram, onde o gato devolve a vida à quinta de Setúbal com a ajuda do cão Chizo.",
+        "Quer conhecer a história toda? Abre o Livro da Quinta."
+      ],
+      "en": [
+        "Fygmo II is, together with Fygmo, one of the comic thieving pigs of the Moscatel Farm, YoshiCat's game for Telegram, where the cat brings the Setúbal farm back to life with the help of Chizo the dog.",
+        "Want the whole story? Open the Farm Book."
+      ]
+    },
+    "links": [
+      {
+        "label": {
+          "pt": "📖 O Livro da Quinta",
+          "en": "📖 The Farm Book"
+        },
+        "url": "https://quinta-yoshicat.github.io/livro-da-quinta/"
+      }
+    ]
+  },
+  "site_url": "https://quinta-yoshicat.github.io/fygmo2-world-site/"
+}
