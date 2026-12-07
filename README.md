@@ -13,6 +13,6 @@ Landing page single-page (bilingue PT/EN) do token **Fygmo II** na rede **World 
 - **X / Telegram / Discord:** ver `config.json`
 
 ## Ficheiros
-`index.html` (gerado) · `config.json` (dados do token) · `template.html` (modelo) · `build.py` (gera o `index.html`) · imagens `logo.png`, `hero.jpg`, `lore.jpg` (temporárias, as do Fygmo).
+`index.html` (gerado) · `config.json` (dados do token) · `template.html` (modelo) · `build.py` (gera o `index.html`) · imagens `logo.png`, `hero.jpg`, `lore.jpg`, `about.jpg`.
 
 Para alterar: edita o `config.json` e corre `python3 build.py`.
