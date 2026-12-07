@@ -111,6 +111,12 @@
       box-shadow: 0 0 40px rgba(212,175,55,.25);
     }
 
+    .chain-tabs { display: flex; gap: .5rem; justify-content: flex-start; flex-wrap: wrap; margin: 1.2rem 0 .2rem; }
+    .chain-tabs:empty { display: none; }
+    #grafico .chain-tabs { justify-content: center; margin: 0 0 1.2rem; }
+    .chain-tabs button { background: transparent; color: var(--text); border: 2px solid var(--wood); border-radius: 20px; padding: .35rem 1rem; font-weight: 700; cursor: pointer; transition: all .2s; }
+    .chain-tabs button.active { background: var(--gold); color: #1a110a; border-color: var(--gold); }
+    .chain-tabs button:hover { border-color: var(--gold); }
     /* Caixa do contrato */
     .contract {
       margin-top: 1.5rem;
@@ -238,14 +244,16 @@
           <h1>FYGMO II</h1>
           <p class="sub" data-i18n="subtitle">O Porco Que Conta os Pratos</p>
           <p data-i18n="blurb">Avança de gatas por baixo da toalha com a convicção de quem acha que ninguém olha para o chão. O Fygmo II já está a contar os pratos da Quinta do Moscatel. Apanha o $FYGMO2 antes que ele chegue à mesa.</p>
-          <a class="btn" href="https://app.uniswap.org/explore/pools/worldchain/0x4692614620E2BBd367dE4f61C62aEd5Ba61BC580?utm_source=share-pool&utm_medium=mobile" target="_blank" rel="noopener noreferrer" data-i18n="buy">COMPRAR $FYGMO2</a>
+          <a class="btn" id="buyBtn" href="https://app.uniswap.org/explore/pools/worldchain/0x4692614620E2BBd367dE4f61C62aEd5Ba61BC580?utm_source=share-pool&utm_medium=mobile" target="_blank" rel="noopener noreferrer" data-i18n="buy">COMPRAR $FYGMO2</a>
           <a class="btn btn-alt" href="https://worldcoin.org/mini-app?app_id=app_0d4b759921490adc1f2bd569fda9b53a&app_mode=mini-app" target="_blank" rel="noopener noreferrer" data-i18n="miniapp">🌍 ABRIR MINI-APP</a>
+
+          <div class="chain-tabs" data-tabs></div>
 
           <!-- Caixa do contrato -->
           <div>
             <div class="contract">
               <span class="label" data-i18n="contract">Contrato</span>
-              <code title="0x83D09883b207f0711427392801F1907ED5DB103A">0x83D...103A</code>
+              <code id="ctShort" title="0x83D09883b207f0711427392801F1907ED5DB103A">0x83D...103A</code>
               <button class="copy-btn" id="copyBtn" type="button" data-i18n="copy">Copiar</button>
             </div>
           </div>
@@ -262,28 +270,22 @@
     <section id="grafico">
       <div class="container">
         <h2 class="section-title" data-i18n="chart_title">O Fygmo II Anda à Solta</h2>
-        <div class="chart-frame">
-          <iframe src="https://un.defined.fi/worldchain/0xf9d176c508315e4edfb339f85042273285287237?quoteToken=token1&cache=1f8ed" title="Gráfico $FYGMO2" loading="lazy" allowfullscreen></iframe>
+        <div class="chain-tabs" data-tabs></div>
+        <div class="chart-frame" id="chartWrap">
+          <iframe id="chartFrame" src="https://un.defined.fi/worldchain/0xf9d176c508315e4edfb339f85042273285287237?quoteToken=token1&cache=1f8ed" title="Gráfico $FYGMO2" loading="lazy" allowfullscreen></iframe>
         </div>
         <div class="info-card">
           <p class="info-label" data-i18n="card_label">Contrato do token ($FYGMO2 · World Chain)</p>
           <div class="contract full">
-            <code>0x83D09883b207f0711427392801F1907ED5DB103A</code>
+            <code id="ctFull">0x83D09883b207f0711427392801F1907ED5DB103A</code>
             <button class="copy-btn" type="button" data-i18n="copy">Copiar</button>
           </div>
           <p class="warn" data-i18n="warn">⚠️ Confirma sempre o contrato antes de comprar. Copia-o só daqui ou dos links oficiais.</p>
 
-          <div class="links">
-            <a href="https://un.defined.fi/worldchain/0xf9d176c508315e4edfb339f85042273285287237?quoteToken=token1&cache=1f8ed" target="_blank" rel="noopener noreferrer">
-              <span>📈</span> <b data-i18n="l_chart">Gráfico</b><small>Defined.fi</small></a>
-            <a href="https://worldscan.org/token/0x83D09883b207f0711427392801F1907ED5DB103A" target="_blank" rel="noopener noreferrer">
-              <span>🔎</span> <b data-i18n="l_explorer">Explorador</b><small>Worldscan</small></a>
-            <a href="https://worldchain-mainnet.explorer.alchemy.com/token/0x83D09883b207f0711427392801F1907ED5DB103A?tab=holders" target="_blank" rel="noopener noreferrer">
-              <span>👥</span> <b data-i18n="l_holders">Holders</b><small>Explorer Alchemy</small></a>
-            
-            <a href="https://app.uniswap.org/explore/pools/worldchain/0x4692614620E2BBd367dE4f61C62aEd5Ba61BC580?utm_source=share-pool&utm_medium=mobile" target="_blank" rel="noopener noreferrer">
-              <span>🦄</span> <b data-i18n="l_uni">Pool</b><small>Uniswap</small></a>
-          </div>
+          <div class="links" id="links"><a href="https://un.defined.fi/worldchain/0xf9d176c508315e4edfb339f85042273285287237?quoteToken=token1&cache=1f8ed" target="_blank" rel="noopener noreferrer"><span>📈</span> <b>Gráfico</b><small>Defined.fi</small></a>
+            <a href="https://worldscan.org/token/0x83D09883b207f0711427392801F1907ED5DB103A" target="_blank" rel="noopener noreferrer"><span>🔎</span> <b>Explorador</b><small>Worldscan</small></a>
+            <a href="https://worldchain-mainnet.explorer.alchemy.com/token/0x83D09883b207f0711427392801F1907ED5DB103A?tab=holders" target="_blank" rel="noopener noreferrer"><span>👥</span> <b>Holders</b><small>Explorer Alchemy</small></a>
+            <a href="https://app.uniswap.org/explore/pools/worldchain/0x4692614620E2BBd367dE4f61C62aEd5Ba61BC580?utm_source=share-pool&utm_medium=mobile" target="_blank" rel="noopener noreferrer"><span>🦄</span> <b>Pool</b><small>Uniswap</small></a></div>
         </div>
       </div>
     </section>
@@ -361,7 +363,10 @@
 
   <script>
     // ============ IDIOMAS (PT / EN) ============
-    const I18N = {"pt": {"nav_about": "Sobre", "nav_how": "Como Comprar", "nav_chart": "Gráfico", "buy": "COMPRAR $FYGMO2", "miniapp": "🌍 ABRIR MINI-APP", "book": "📖 O LIVRO DA QUINTA", "contract": "Contrato", "copy": "Copiar", "copied": "Copiado!", "card_label": "Contrato do token ($FYGMO2 · World Chain)", "warn": "⚠️ Confirma sempre o contrato antes de comprar. Copia-o só daqui ou dos links oficiais.", "l_chart": "Gráfico", "l_explorer": "Explorador", "l_holders": "Holders", "l_token": "Token", "l_pool": "Pool", "s1_t": "Prepara a Carteira", "s1_p": "Instala a MetaMask ou Rabby.", "s2_t": "Adiciona a Rede", "s2_p": "Muda para a rede World Chain.", "s3_t": "Carrega o Ouro", "s3_p": "Adquire ETH na World Chain.", "s4_t": "Faz a Troca", "s4_p": "Usa o link da Uniswap e troca por $FYGMO2.", "lore_title": "A Lenda", "disclaimer": "<strong>Aviso:<\/strong> Este token é apenas para fins de entretenimento. Não é aconselhamento financeiro. Faz a tua própria pesquisa (DYOR).", "subtitle": "O Porco Que Conta os Pratos", "blurb": "Avança de gatas por baixo da toalha com a convicção de quem acha que ninguém olha para o chão. O Fygmo II já está a contar os pratos da Quinta do Moscatel. Apanha o $FYGMO2 antes que ele chegue à mesa.", "chart_title": "O Fygmo II Anda à Solta", "how_title": "Como Apanhar o Fygmo II", "lore": "<p>Se o <strong>Fygmo<\/strong> é o porco do nariz sempre à frente, o <strong>Fygmo II<\/strong> é o das mãos sempre ocupadas. Chega à Quinta do Moscatel quando a mesa está posta (queijo de Azeitão, mel novo, o primeiro pão do dia) e avança de gatas por baixo da toalha com a convicção de quem acha que ninguém olha para o chão.<\/p><p>Já trocou os barris, já farejou a Reserva e já contou os pratos de cada mesa da Estrada. Mas o <strong>Yoshi_Cat<\/strong> não se deixa enganar e o Chizo ladra “Wuf.” à primeira pegada. “Ha! Tentámos, YoshiCat. O cesto fica para a próxima!”<\/p><p>Agora o Fygmo II anda à solta pela World Chain. Apanha o <strong>$FYGMO2<\/strong> e conta os pratos com ele.<\/p>", "footer_note": "O Porco Que Conta os Pratos", "l_uni": "Pool", "about_title": "Sobre o Fygmo II", "about_text": "<p>O Fygmo II é, com o Fygmo, um dos porcos ladrões e cómicos da Quinta do Moscatel, o jogo do YoshiCat para o Telegram, onde o gato devolve a vida à quinta de Setúbal com a ajuda do cão Chizo.<\/p><p>Quer conhecer a história toda? Abre o Livro da Quinta.<\/p>", "about_l0": "📖 O Livro da Quinta"}, "en": {"nav_about": "About", "nav_how": "How to Buy", "nav_chart": "Chart", "buy": "BUY $FYGMO2", "miniapp": "🌍 OPEN MINI-APP", "book": "📖 THE FARM BOOK", "contract": "Contract", "copy": "Copy", "copied": "Copied!", "card_label": "Token contract ($FYGMO2 · World Chain)", "warn": "⚠️ Always check the contract before buying. Copy it only from here or from the official links.", "l_chart": "Chart", "l_explorer": "Explorer", "l_holders": "Holders", "l_token": "Token", "l_pool": "Pool", "s1_t": "Set Up Your Wallet", "s1_p": "Install MetaMask or Rabby.", "s2_t": "Add the Network", "s2_p": "Switch to the World Chain network.", "s3_t": "Load Up on Gold", "s3_p": "Get ETH on World Chain.", "s4_t": "Make the Swap", "s4_p": "Use the Uniswap link and swap for $FYGMO2.", "lore_title": "The Legend", "disclaimer": "<strong>Disclaimer:<\/strong> This token is for entertainment purposes only. It is not financial advice. Do your own research (DYOR).", "subtitle": "The Pig Who Counts the Plates", "blurb": "He crawls under the tablecloth with the conviction of someone who thinks nobody looks at the floor. Fygmo II is already counting the plates on the Moscatel Farm. Grab $FYGMO2 before he reaches the table.", "chart_title": "Fygmo II Is on the Loose", "how_title": "How to Catch Fygmo II", "lore": "<p>If <strong>Fygmo<\/strong> is the pig with his nose always first, <strong>Fygmo II<\/strong> is the one with the busy hands. He turns up on the Moscatel Farm when the table is set (Azeitão cheese, new honey, the first bread of the day) and crawls under the tablecloth with the conviction of someone who thinks nobody looks at the floor.<\/p><p>He has swapped the barrels, sniffed out the Reserve and counted the plates at every table along the Road. But <strong>Yoshi_Cat<\/strong> is not fooled and Chizo barks “Woof.” at the first footprint. “Ha! We tried, YoshiCat. The basket is for next time!”<\/p><p>Now Fygmo II is on the loose on World Chain. Grab <strong>$FYGMO2<\/strong> and count the plates with him.<\/p>", "footer_note": "The Pig Who Counts the Plates", "l_uni": "Pool", "about_title": "About Fygmo II", "about_text": "<p>Fygmo II is, together with Fygmo, one of the comic thieving pigs of the Moscatel Farm, YoshiCat's game for Telegram, where the cat brings the Setúbal farm back to life with the help of Chizo the dog.<\/p><p>Want the whole story? Open the Farm Book.<\/p>", "about_l0": "📖 The Farm Book"}};
+    const CHAINS = [{"key": "world", "label": "World Chain", "contract": "0x83D09883b207f0711427392801F1907ED5DB103A", "short": "0x83D...103A", "buy_url": "https://app.uniswap.org/explore/pools/worldchain/0x4692614620E2BBd367dE4f61C62aEd5Ba61BC580?utm_source=share-pool&utm_medium=mobile", "chart_url": "https://un.defined.fi/worldchain/0xf9d176c508315e4edfb339f85042273285287237?quoteToken=token1&cache=1f8ed", "links": [{"icon": "📈", "key": "l_chart", "small": "Defined.fi", "url": "https://un.defined.fi/worldchain/0xf9d176c508315e4edfb339f85042273285287237?quoteToken=token1&cache=1f8ed"}, {"icon": "🔎", "key": "l_explorer", "small": "Worldscan", "url": "https://worldscan.org/token/0x83D09883b207f0711427392801F1907ED5DB103A"}, {"icon": "👥", "key": "l_holders", "small": "Explorer Alchemy", "url": "https://worldchain-mainnet.explorer.alchemy.com/token/0x83D09883b207f0711427392801F1907ED5DB103A?tab=holders"}, {"icon": "🦄", "key": "l_pool", "small": "Uniswap", "url": "https://app.uniswap.org/explore/pools/worldchain/0x4692614620E2BBd367dE4f61C62aEd5Ba61BC580?utm_source=share-pool&utm_medium=mobile"}]}];
+    let chain = CHAINS[0];
+    let CONTRACT = chain.contract;
+    const I18N = {"pt": {"nav_about": "Sobre", "nav_how": "Como Comprar", "nav_chart": "Gráfico", "buy": "COMPRAR $FYGMO2", "miniapp": "🌍 ABRIR MINI-APP", "book": "📖 O LIVRO DA QUINTA", "contract": "Contrato", "copy": "Copiar", "copied": "Copiado!", "card_label": "Contrato do token ($FYGMO2 · {c})", "warn": "⚠️ Confirma sempre o contrato antes de comprar. Copia-o só daqui ou dos links oficiais.", "l_chart": "Gráfico", "l_explorer": "Explorador", "l_holders": "Holders", "l_token": "Token", "l_pool": "Pool", "s1_t": "Prepara a Carteira", "s1_p": "Instala a MetaMask ou Rabby.", "s2_t": "Adiciona a Rede", "s2_p": "Muda para a rede {c}.", "s3_t": "Carrega o Ouro", "s3_p": "Adquire ETH na {c}.", "s4_t": "Faz a Troca", "s4_p": "Usa o link da Uniswap e troca por $FYGMO2.", "lore_title": "A Lenda", "disclaimer": "<strong>Aviso:<\/strong> Este token é apenas para fins de entretenimento. Não é aconselhamento financeiro. Faz a tua própria pesquisa (DYOR).", "subtitle": "O Porco Que Conta os Pratos", "blurb": "Avança de gatas por baixo da toalha com a convicção de quem acha que ninguém olha para o chão. O Fygmo II já está a contar os pratos da Quinta do Moscatel. Apanha o $FYGMO2 antes que ele chegue à mesa.", "chart_title": "O Fygmo II Anda à Solta", "how_title": "Como Apanhar o Fygmo II", "lore": "<p>Se o <strong>Fygmo<\/strong> é o porco do nariz sempre à frente, o <strong>Fygmo II<\/strong> é o das mãos sempre ocupadas. Chega à Quinta do Moscatel quando a mesa está posta (queijo de Azeitão, mel novo, o primeiro pão do dia) e avança de gatas por baixo da toalha com a convicção de quem acha que ninguém olha para o chão.<\/p><p>Já trocou os barris, já farejou a Reserva e já contou os pratos de cada mesa da Estrada. Mas o <strong>Yoshi_Cat<\/strong> não se deixa enganar e o Chizo ladra “Wuf.” à primeira pegada. “Ha! Tentámos, YoshiCat. O cesto fica para a próxima!”<\/p><p>Agora o Fygmo II anda à solta pela World Chain. Apanha o <strong>$FYGMO2<\/strong> e conta os pratos com ele.<\/p>", "footer_note": "O Porco Que Conta os Pratos", "l_uni": "Pool", "about_title": "Sobre o Fygmo II", "about_text": "<p>O Fygmo II é, com o Fygmo, um dos porcos ladrões e cómicos da Quinta do Moscatel, o jogo do YoshiCat para o Telegram, onde o gato devolve a vida à quinta de Setúbal com a ajuda do cão Chizo.<\/p><p>Quer conhecer a história toda? Abre o Livro da Quinta.<\/p>", "about_l0": "📖 O Livro da Quinta"}, "en": {"nav_about": "About", "nav_how": "How to Buy", "nav_chart": "Chart", "buy": "BUY $FYGMO2", "miniapp": "🌍 OPEN MINI-APP", "book": "📖 THE FARM BOOK", "contract": "Contract", "copy": "Copy", "copied": "Copied!", "card_label": "Token contract ($FYGMO2 · {c})", "warn": "⚠️ Always check the contract before buying. Copy it only from here or from the official links.", "l_chart": "Chart", "l_explorer": "Explorer", "l_holders": "Holders", "l_token": "Token", "l_pool": "Pool", "s1_t": "Set Up Your Wallet", "s1_p": "Install MetaMask or Rabby.", "s2_t": "Add the Network", "s2_p": "Switch to the {c} network.", "s3_t": "Load Up on Gold", "s3_p": "Get ETH on {c}.", "s4_t": "Make the Swap", "s4_p": "Use the Uniswap link and swap for $FYGMO2.", "lore_title": "The Legend", "disclaimer": "<strong>Disclaimer:<\/strong> This token is for entertainment purposes only. It is not financial advice. Do your own research (DYOR).", "subtitle": "The Pig Who Counts the Plates", "blurb": "He crawls under the tablecloth with the conviction of someone who thinks nobody looks at the floor. Fygmo II is already counting the plates on the Moscatel Farm. Grab $FYGMO2 before he reaches the table.", "chart_title": "Fygmo II Is on the Loose", "how_title": "How to Catch Fygmo II", "lore": "<p>If <strong>Fygmo<\/strong> is the pig with his nose always first, <strong>Fygmo II<\/strong> is the one with the busy hands. He turns up on the Moscatel Farm when the table is set (Azeitão cheese, new honey, the first bread of the day) and crawls under the tablecloth with the conviction of someone who thinks nobody looks at the floor.<\/p><p>He has swapped the barrels, sniffed out the Reserve and counted the plates at every table along the Road. But <strong>Yoshi_Cat<\/strong> is not fooled and Chizo barks “Woof.” at the first footprint. “Ha! We tried, YoshiCat. The basket is for next time!”<\/p><p>Now Fygmo II is on the loose on World Chain. Grab <strong>$FYGMO2<\/strong> and count the plates with him.<\/p>", "footer_note": "The Pig Who Counts the Plates", "l_uni": "Pool", "about_title": "About Fygmo II", "about_text": "<p>Fygmo II is, together with Fygmo, one of the comic thieving pigs of the Moscatel Farm, YoshiCat's game for Telegram, where the cat brings the Setúbal farm back to life with the help of Chizo the dog.<\/p><p>Want the whole story? Open the Farm Book.<\/p>", "about_l0": "📖 The Farm Book"}};
     let lang = 'pt';
     lang = (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';  // idioma do browser
     try { const saved = localStorage.getItem('lang'); if (saved === 'pt' || saved === 'en') lang = saved; } catch (e) {}
@@ -371,19 +376,49 @@
       document.documentElement.lang = lang;
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const v = I18N[lang][el.dataset.i18n];
-        if (v !== undefined) el.innerHTML = v;
+        if (v !== undefined) el.innerHTML = v.replace(/\{c\}/g, chain.label);
       });
       langBtn.textContent = lang === 'pt' ? 'EN' : 'PT';
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.innerHTML = el.innerHTML.replace(/\{c\}/g, chain.label); });
+      renderChain();
     }
     langBtn.addEventListener('click', () => {
       lang = lang === 'pt' ? 'en' : 'pt';
       try { localStorage.setItem('lang', lang); } catch (e) {}
       applyLang();
     });
+
+    // ============ REDES (World Chain / Base ...) ============
+    function renderChain() {
+      document.getElementById('buyBtn').href = chain.buy_url;
+      document.getElementById('ctShort').textContent = chain.short;
+      document.getElementById('ctShort').title = chain.contract;
+      document.getElementById('ctFull').textContent = chain.contract;
+      CONTRACT = chain.contract;
+      const wrap = document.getElementById('chartWrap');
+      const frame = document.getElementById('chartFrame');
+      if (wrap) {
+        wrap.style.display = chain.chart_url ? '' : 'none';
+        if (chain.chart_url && frame.getAttribute('src') !== chain.chart_url) frame.setAttribute('src', chain.chart_url);
+      }
+      document.getElementById('links').innerHTML = chain.links.map((l) =>
+        `<a href="${l.url}" target="_blank" rel="noopener noreferrer"><span>${l.icon}</span> <b>${I18N[lang][l.key]}</b><small>${l.small}</small></a>`).join('');
+      document.querySelectorAll('[data-tabs]').forEach((box) => {
+        if (CHAINS.length < 2) { box.innerHTML = ''; return; }
+        box.innerHTML = '';
+        CHAINS.forEach((c) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.textContent = c.label;
+          if (c === chain) b.classList.add('active');
+          b.addEventListener('click', () => { chain = c; applyLang(); });
+          box.appendChild(b);
+        });
+      });
+    }
     applyLang();
 
     // ============ COPIAR CONTRATO ============
-    const CONTRACT = '0x83D09883b207f0711427392801F1907ED5DB103A';
+
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         try {
